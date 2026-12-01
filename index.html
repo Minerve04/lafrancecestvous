@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La France, c'est vous.</title>
+<meta name="description" content="La France, c'est vous. Quelque chose se prépare. Laissez votre adresse pour être parmi les premiers à savoir.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://lafrancecestvous.fr/">
+<meta name="theme-color" content="#06195a">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="La France, c'est vous.">
+<meta property="og:url" content="https://lafrancecestvous.fr/">
+<meta property="og:title" content="La France, c'est vous.">
+<meta property="og:description" content="Quelque chose se prépare.">
+<meta property="og:image" content="https://lafrancecestvous.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La France, c'est vous.">
+<meta name="twitter:description" content="Quelque chose se prépare.">
+<meta name="twitter:image" content="https://lafrancecestvous.fr/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%230a2a8a'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23e1222f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","url":"https://lafrancecestvous.fr/","name":"La France, c'est vous.","inLanguage":"fr-FR","description":"Quelque chose se prépare."}
+</script>
+
+<style>
+:root{color-scheme:dark;--bg:#050b22;--ink:#f2f4fb;--mute:#8d96b8;--red:#e1222f;--blue:#2448c9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(90% 70% at 50% 45%,#0b1a55 0%,var(--bg) 70%);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;overflow-x:clip}
+main{width:min(880px,100%);padding:48px max(6vw,20px);text-align:center}
+h1{font-weight:900;font-size:clamp(40px,9vw,104px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance;opacity:0;animation:in 1.6s .2s ease-out forwards}
+.line{display:flex;width:0;height:4px;margin:36px auto;animation:draw 1.4s 1.2s ease-out forwards}
+.line i{flex:1}.line i:nth-child(1){background:var(--blue)}.line i:nth-child(2){background:#fff}.line i:nth-child(3){background:var(--red)}
+p.teaser{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:0 0 32px;opacity:0;animation:in 1.2s 2.2s ease-out forwards}
+form{display:flex;gap:8px;max-width:440px;margin:0 auto;opacity:0;animation:in 1.2s 2.8s ease-out forwards}
+label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=email]{flex:1;height:50px;background:transparent;border:0;border-bottom:1px solid #3a4470;color:var(--ink);font:16px Archivo,sans-serif;padding:0 4px}
+input[type=email]::placeholder{color:#6c7499}
+input[type=email]:focus{outline:none;border-bottom-color:#fff}
+button{height:50px;width:50px;flex:none;border:1px solid #3a4470;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover,button:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+.hp{display:none}
+.note{font-size:14px;color:var(--mute);min-height:1.5em;margin:16px 0 0}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes draw{to{width:120px}}
+@media(prefers-reduced-motion:reduce){h1,p.teaser,form{animation:none;opacity:1}.line{animation:none;width:120px}}
+@media(max-width:480px){form{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>La France, c'est vous.</h1>
+  <div class="line" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="teaser">Quelque chose se prépare.</p>
+  <form id="f" novalidate>
+    <label class="sr" for="email">Votre adresse e-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="Votre e-mail, pour être parmi les premiers" required>
+    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" aria-label="M'inscrire">→</button>
+  </form>
+  <p class="note" id="msg" role="status"></p>
+</main>
+
+<script>
+{
+  const WEBHOOK_URL = "https://hook.eu1.make.com/dnc4jcaseo33t44yewigyk3g6am5ar1y";
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), email = document.getElementById('email');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (f.site.value) return;
+    const v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg.textContent = "Adresse invalide."; email.focus(); return; }
+    try {
+      const r = await fetch(WEBHOOK_URL, { method: 'POST', body: new URLSearchParams({ email: v }) });
+      if (!r.ok) throw 0;
+      msg.textContent = "C'est noté. Vous serez parmi les premiers."; f.reset();
+    } catch (_) { msg.textContent = "L'envoi n'a pas abouti. Réessayez."; }
+  });
+}
+</script>
+</body>
+</html>
